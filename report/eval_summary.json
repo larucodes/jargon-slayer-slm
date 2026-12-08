@@ -1,0 +1,443 @@
+{
+  "base": {
+    "path": "outputs/base/predictions.jsonl",
+    "total": 20,
+    "exact_match_count": 0,
+    "exact_match_pct": 0.0,
+    "valid_json_count": 3,
+    "valid_json_pct": 15.0,
+    "exact_keys_count": 3,
+    "exact_keys_pct": 15.0,
+    "per_field": {
+      "item": {
+        "correct": 1,
+        "total": 20,
+        "accuracy_pct": 5.0
+      },
+      "quantity": {
+        "correct": 3,
+        "total": 20,
+        "accuracy_pct": 15.0
+      },
+      "unit": {
+        "correct": 2,
+        "total": 20,
+        "accuracy_pct": 10.0
+      },
+      "color": {
+        "correct": 3,
+        "total": 20,
+        "accuracy_pct": 15.0
+      },
+      "intent": {
+        "correct": 1,
+        "total": 20,
+        "accuracy_pct": 5.0
+      }
+    }
+  },
+  "lora": {
+    "path": "outputs/lora/predictions.jsonl",
+    "total": 20,
+    "exact_match_count": 15,
+    "exact_match_pct": 75.0,
+    "valid_json_count": 20,
+    "valid_json_pct": 100.0,
+    "exact_keys_count": 20,
+    "exact_keys_pct": 100.0,
+    "per_field": {
+      "item": {
+        "correct": 19,
+        "total": 20,
+        "accuracy_pct": 95.0
+      },
+      "quantity": {
+        "correct": 20,
+        "total": 20,
+        "accuracy_pct": 100.0
+      },
+      "unit": {
+        "correct": 20,
+        "total": 20,
+        "accuracy_pct": 100.0
+      },
+      "color": {
+        "correct": 17,
+        "total": 20,
+        "accuracy_pct": 85.0
+      },
+      "intent": {
+        "correct": 18,
+        "total": 20,
+        "accuracy_pct": 90.0
+      }
+    }
+  },
+  "diff_counts": {
+    "lora_wins": 15,
+    "regressions": 0,
+    "both_failed": 5,
+    "both_passed": 0
+  },
+  "diffs": {
+    "lora_wins": [
+      {
+        "id": "test_002",
+        "input": "Arre rayon 14kg me blk shade 15 rls ka kya lagayenge bhai",
+        "gold": {
+          "item": "rayon 14kg",
+          "quantity": 15,
+          "unit": "rolls",
+          "color": "black",
+          "intent": "price_check"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"rayon\",\n  \"quantity\": 14,\n  \"unit\": \"kg\",\n  \"color\": \"blk\",\n  \"intent\": \"order\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"rayon 14kg\", \"quantity\": 15, \"unit\": \"rolls\", \"color\": \"black\", \"intent\": \"price_check\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_003",
+        "input": "Bhaiya jorjet silk grey wala aaj kis rate par khul rha hai market me",
+        "gold": {
+          "item": "silk georgette",
+          "quantity": null,
+          "unit": null,
+          "color": "grey",
+          "intent": "price_check"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"jorjet\",\n  \"quantity\": null,\n  \"unit\": \"pcs\",\n  \"color\": \"grey\",\n  \"intent\": \"price_check\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"silk georgette\", \"quantity\": null, \"unit\": null, \"color\": \"grey\", \"intent\": \"price_check\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_004",
+        "input": "Suno ji, Jaipur party ke liye 400 mtrs khadi gulabi nikalwana tha",
+        "gold": {
+          "item": "khadi cotton",
+          "quantity": 400,
+          "unit": "m",
+          "color": "pink",
+          "intent": "order"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"khadi gulabi\",\n  \"quantity\": 400,\n  \"unit\": \"m\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"khadi cotton\", \"quantity\": 400, \"unit\": \"m\", \"color\": \"pink\", \"intent\": \"order\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_005",
+        "input": "Dekho 600 meters baby pink terry fabric chahiye hoga humko Monday delivery ke liye",
+        "gold": {
+          "item": "terry cotton",
+          "quantity": 600,
+          "unit": "m",
+          "color": "pink",
+          "intent": "order"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"baby pink terry fabric\",\n  \"quantity\": 600,\n  \"unit\": \"m\",\n  \"color\": \"pink\",\n  \"intent\": \"order\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"terry cotton\", \"quantity\": 600, \"unit\": \"m\", \"color\": \"pink\", \"intent\": \"order\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_006",
+        "input": "Bhaiya polyester crepe peach wala aaj kis rate par khul rha hai market me",
+        "gold": {
+          "item": "polyester crepe",
+          "quantity": null,
+          "unit": null,
+          "color": "peach",
+          "intent": "price_check"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"polyester crepe peach\",\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": \"peach\",\n  \"intent\": \"price_check\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"polyester crepe\", \"quantity\": null, \"unit\": null, \"color\": \"peach\", \"intent\": \"price_check\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_008",
+        "input": "Transport me dalwane se pehle batao ylw terry fabric 10 pieces hai na",
+        "gold": {
+          "item": "terry cotton",
+          "quantity": 10,
+          "unit": "pcs",
+          "color": "yellow",
+          "intent": "availability"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"terry fabric\",\n  \"quantity\": 10,\n  \"unit\": \"pcs\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"terry cotton\", \"quantity\": 10, \"unit\": \"pcs\", \"color\": \"yellow\", \"intent\": \"availability\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_010",
+        "input": "Haanji biscuit wala silk chanderi 5 rls final samjho, gaadi me rakhwa dena",
+        "gold": {
+          "item": "chanderi silk",
+          "quantity": 5,
+          "unit": "rolls",
+          "color": "beige",
+          "intent": "order"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"silk chanderi\",\n  \"quantity\": 5,\n  \"unit\": \"rls\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"chanderi silk\", \"quantity\": 5, \"unit\": \"rolls\", \"color\": \"beige\", \"intent\": \"order\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_011",
+        "input": "Dispatch ping: (twill) dark green x 1000 meters",
+        "gold": {
+          "item": "twill cotton",
+          "quantity": 1000,
+          "unit": "m",
+          "color": "emerald green",
+          "intent": "order"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"twill\",\n  \"quantity\": 1000,\n  \"unit\": \"m\",\n  \"color\": \"dark green\",\n  \"intent\": \"order\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"twill cotton\", \"quantity\": 1000, \"unit\": \"m\", \"color\": \"emerald green\", \"intent\": \"order\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_013",
+        "input": "[Sample req] polyviscose (firozi) shade card courier krna",
+        "gold": {
+          "item": "poly viscose",
+          "quantity": null,
+          "unit": null,
+          "color": "sky blue",
+          "intent": "other"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"polyviscose\",\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": \"shade card\",\n  \"intent\": \"other\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"poly viscose\", \"quantity\": null, \"unit\": null, \"color\": \"sky blue\", \"intent\": \"other\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_014",
+        "input": "Chk stock: malmal | red | 30pc",
+        "gold": {
+          "item": "muslin cotton",
+          "quantity": 30,
+          "unit": "pcs",
+          "color": "red",
+          "intent": "availability"
+        },
+        "base_raw": "{\n  \"item\": \"malmal\",\n  \"quantity\": 30,\n  \"unit\": \"pcs\",\n  \"color\": \"red\",\n  \"intent\": \"availability\"\n}",
+        "base_errors": [
+          "item: expected 'muslin cotton', got 'malmal'"
+        ],
+        "lora_raw": "{\"item\": \"muslin cotton\", \"quantity\": 30, \"unit\": \"pcs\", \"color\": \"red\", \"intent\": \"availability\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_016",
+        "input": "AVAIL? [mehroon silk georgette] qty ~ 12 thn",
+        "gold": {
+          "item": "silk georgette",
+          "quantity": 12,
+          "unit": "than",
+          "color": "maroon",
+          "intent": "availability"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"mehroon silk georgette\",\n  \"quantity\": 12,\n  \"unit\": \"thn\",\n  \"color\": null,\n  \"intent\": \"availability\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"silk georgette\", \"quantity\": 12, \"unit\": \"than\", \"color\": \"maroon\", \"intent\": \"availability\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_017",
+        "input": "Dispatch ping: (chanderi) black x 150 pc",
+        "gold": {
+          "item": "chanderi silk",
+          "quantity": 150,
+          "unit": "pcs",
+          "color": "black",
+          "intent": "order"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"black\",\n  \"quantity\": 150,\n  \"unit\": \"pcs\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"chanderi silk\", \"quantity\": 150, \"unit\": \"pcs\", \"color\": \"black\", \"intent\": \"order\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_018",
+        "input": "RATE? [14kg rayon | mustard | 1500meter]",
+        "gold": {
+          "item": "rayon 14kg",
+          "quantity": 1500,
+          "unit": "m",
+          "color": "mustard",
+          "intent": "price_check"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"rayon\",\n  \"quantity\": 14,\n  \"unit\": \"kg\",\n  \"color\": \"mustard\",\n  \"intent\": \"price_check\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"rayon 14kg\", \"quantity\": 1500, \"unit\": \"m\", \"color\": \"mustard\", \"intent\": \"price_check\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_019",
+        "input": "RATE? [kambric | black | 8rolls]",
+        "gold": {
+          "item": "cambric cotton",
+          "quantity": 8,
+          "unit": "rolls",
+          "color": "black",
+          "intent": "price_check"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"kambric\",\n  \"quantity\": 8,\n  \"unit\": \"rolls\",\n  \"color\": \"black\",\n  \"intent\": \"price_check\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"cambric cotton\", \"quantity\": 8, \"unit\": \"rolls\", \"color\": \"black\", \"intent\": \"price_check\"}",
+        "lora_errors": []
+      },
+      {
+        "id": "test_020",
+        "input": "[Sample req] organza net (peach) shade card courier krna",
+        "gold": {
+          "item": "organza",
+          "quantity": null,
+          "unit": null,
+          "color": "peach",
+          "intent": "other"
+        },
+        "base_raw": "{\n  \"item\": \"organza\",\n  \"quantity\": null,\n  \"unit\": \"card\",\n  \"color\": \"peach\",\n  \"intent\": \"order\"\n}",
+        "base_errors": [
+          "unit: expected null, got 'card'",
+          "intent: expected 'other', got 'order'"
+        ],
+        "lora_raw": "{\"item\": \"organza\", \"quantity\": null, \"unit\": null, \"color\": \"peach\", \"intent\": \"other\"}",
+        "lora_errors": []
+      }
+    ],
+    "regressions": [],
+    "both_failed": [
+      {
+        "id": "test_001",
+        "input": "Kal jo slaty cotton jersey ka swatch dikhaya tha uska photo firse bhejna",
+        "gold": {
+          "item": "jersey knit",
+          "quantity": null,
+          "unit": null,
+          "color": "grey",
+          "intent": "other"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"slaty cotton jersey\",\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"other\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"jersey knit\", \"quantity\": null, \"unit\": null, \"color\": \"sky blue\", \"intent\": \"other\"}",
+        "lora_errors": [
+          "color: expected 'grey', got 'sky blue'"
+        ]
+      },
+      {
+        "id": "test_007",
+        "input": "Suno Delhi transport wale ne abhi tak bilty upload nahi ki hai zara dekhna",
+        "gold": {
+          "item": null,
+          "quantity": null,
+          "unit": null,
+          "color": null,
+          "intent": "other"
+        },
+        "base_raw": "```json\n{\n  \"item\": null,\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"other\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"polyester georgette\", \"quantity\": null, \"unit\": null, \"color\": \"yellow\", \"intent\": \"other\"}",
+        "lora_errors": [
+          "item: expected null, got 'polyester georgette'",
+          "color: expected null, got 'yellow'"
+        ]
+      },
+      {
+        "id": "test_009",
+        "input": "Abhi godown check krke batana linen slub fabric slaty ready mil payega kya",
+        "gold": {
+          "item": "linen slub",
+          "quantity": null,
+          "unit": null,
+          "color": "grey",
+          "intent": "availability"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"linen slub fabric\",\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"availability\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"linen slub\", \"quantity\": null, \"unit\": null, \"color\": \"slate blue\", \"intent\": \"availability\"}",
+        "lora_errors": [
+          "color: expected 'grey', got 'slate blue'"
+        ]
+      },
+      {
+        "id": "test_012",
+        "input": "Ready? (knit jersey) -> 6 rolls [any shade]",
+        "gold": {
+          "item": "jersey knit",
+          "quantity": 6,
+          "unit": "rolls",
+          "color": null,
+          "intent": "availability"
+        },
+        "base_raw": "{\n  \"item\": \"knit jersey\",\n  \"quantity\": 6,\n  \"unit\": \"rolls\",\n  \"color\": null,\n  \"intent\": \"order\"\n}",
+        "base_errors": [
+          "item: expected 'jersey knit', got 'knit jersey'",
+          "intent: expected 'availability', got 'order'"
+        ],
+        "lora_raw": "{\"item\": \"jersey knit\", \"quantity\": 6, \"unit\": \"rolls\", \"color\": null, \"intent\": \"order\"}",
+        "lora_errors": [
+          "intent: expected 'availability', got 'order'"
+        ]
+      },
+      {
+        "id": "test_015",
+        "input": "[poly crepe / black] -> 30 thans confirm krna",
+        "gold": {
+          "item": "polyester crepe",
+          "quantity": 30,
+          "unit": "than",
+          "color": "black",
+          "intent": "order"
+        },
+        "base_raw": "```json\n{\n  \"item\": \"poly crepe\",\n  \"quantity\": 30,\n  \"unit\": \"thans\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+        "base_errors": [
+          "invalid_json: Expecting value: line 1 column 1 (char 0)"
+        ],
+        "lora_raw": "{\"item\": \"polyester crepe\", \"quantity\": 30, \"unit\": \"than\", \"color\": \"black\", \"intent\": \"availability\"}",
+        "lora_errors": [
+          "intent: expected 'order', got 'availability'"
+        ]
+      }
+    ],
+    "both_passed": []
+  }
+}
